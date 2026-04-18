@@ -1,23 +1,54 @@
-<script setup></script>
+<script setup>
+import { ref } from 'vue'
+
+const value = ref('')
+const list = ref([
+  { text: '吃饭', isComplete: true },
+  { text: '睡觉', isComplete: false },
+  { text: '打豆豆', isComplete: false },
+])
+
+function add() {
+  list.value.push({
+    text: value.value,
+    isComplete: false,
+  })
+
+  value.value = ''
+}
+
+function del(index) {
+  list.text.splice(index, 1)
+}
+</script>
 <template>
   <div class="todo-app">
     <div class="title">Todo App</div>
 
     <div class="todo-form">
-      <input type="text" class="todo-input" placeholder="Add a todo" />
-      <div class="todo-button">Add Todo</div>
+      <input
+        v-model="text"
+        type="text"
+        class="todo-input"
+        placeholder="Add a todo"
+      />
+      <div @click="add" class="todo-button">Add Todo</div>
     </div>
 
-    <div class="completed">
+    <div
+      v-for="(item, index) in list"
+      :class="[item.isComplete ? 'completed' : 'item']"
+    >
       <div>
-        <input type="checkbox" />
-        <span class="name">吃饭</span>
+        <input v-model="item.isComplete" type="checkbox" />
+        <span class="name">{{ item.text }}</span>
       </div>
 
-      <div class="del">del</div>
+      <div @click="del(index)" class="del">del</div>
     </div>
   </div>
 </template>
+
 <style scoped>
 .todo-app {
   box-sizing: border-box;
