@@ -1,11 +1,21 @@
-<script setup></script>
+<script setup>
+import { ref, watch } from 'vue'
+
+const str = ref('')
+function add(){
+  console.log(str.value)
+}
+watch(str,add)
+</script>
 <template>
-  <div class="todo-app">
+  <div @click="add" class="todo-app">
     <div class="title">Todo App</div>
 
     <div class="todo-form">
-      <input type="text" class="todo-input" placeholder="Add a todo" />
-      <div class="todo-button">Add Todo</div>
+      <input 
+        v-model="str"
+        type="text" class="todo-input" placeholder="Add a todo" />
+      <div  class="todo-button">Add Todo</div>
     </div>
 
     <div class="completed">
